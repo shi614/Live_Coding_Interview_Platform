@@ -21,7 +21,7 @@ const userSchema=new mongoose.Schema(
             minlength:6
         }
     },{
-        timeseries: true
+        timestamps: true
     }
 )
 module.exports=mongoose.model("User",userSchema);

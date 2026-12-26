@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
+const userAuth=require("../middlewares/auth")
 
 const router = express.Router();
 
@@ -38,16 +39,16 @@ router.post("/login", async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
-    // 2. Password match karo
+    // 2. Password match 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
-    // 3. Token banao
+    // 3. Token 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
-    // 4. Cookie mein bhejo
+    // 4. Cookie 
     res.cookie("token", token, {
       httpOnly: true,
       sameSite: "lax",
@@ -58,6 +59,21 @@ router.post("/login", async (req, res) => {
   } catch (err) {
     res.status(500).json({ message: "Something went wrong" });
   }
+});
+
+router.get("/me", userAuth, async (req, res) => {
+  try {
+    const user = await User.findById(req.userId);
+    if (!user) return res.status(401).json({ message: "Please login" });
+    res.json({ id: user._id, name: user.name, email: user.email, role: user.role });
+  } catch (err) {
+    res.status(500).json({ message: "Something went wrong" });
+  }
+});
+
+router.post("/logout", (req, res) => {
+  res.clearCookie("token");
+  res.json({ message: "Logged out" });
 });
 
 module.exports = router;
