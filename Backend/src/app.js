@@ -16,6 +16,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/problems", require("./routes/problem"));  
 
 const startServer = async () => {
   try {
