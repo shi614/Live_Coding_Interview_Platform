@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useNavigate } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 
 const Layout=()=>{
     const[user,setUser]=useState(null);
@@ -38,6 +38,7 @@ const Layout=()=>{
             <span>Hi {user.name}</span>
             <button type="button" onClick={handleLogout}>Logout</button>
           </nav>
+          <Outlet/>
         </>
 
     )

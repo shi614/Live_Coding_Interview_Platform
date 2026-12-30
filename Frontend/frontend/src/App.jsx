@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Problems from "./pages/Problems";
 
 const App = () => (
   <BrowserRouter>
@@ -10,7 +11,7 @@ const App = () => (
       <Route path="/signup" element={<Signup />} />
 
       <Route element={<Layout />}>
-        <Route path="/" element={<h1>Home</h1>} />
+        <Route path="/" element={<Problems />} />
       </Route>
     </Routes>
   </BrowserRouter>
