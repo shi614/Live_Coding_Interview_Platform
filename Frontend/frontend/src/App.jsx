@@ -3,6 +3,7 @@ import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Problems from "./pages/Problems";
+import ProblemDetail from "./pages/ProblemDetail";
 
 const App = () => (
   <BrowserRouter>
@@ -12,6 +13,7 @@ const App = () => (
 
       <Route element={<Layout />}>
         <Route path="/" element={<Problems />} />
+        <Route path="/problems/:slug" element={<ProblemDetail />} />
       </Route>
     </Routes>
   </BrowserRouter>
