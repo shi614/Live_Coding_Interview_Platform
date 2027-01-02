@@ -17,7 +17,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/problems", require("./routes/problem"));  
-
+app.use("/api/run", require("./routes/run"));
 const startServer = async () => {
   try {
     await connectDB();
