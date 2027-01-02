@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router"
+import Editor from "@monaco-editor/react";
 
 const ProblemDetail=()=>{
     const {slug} =useParams();
     const [problem,setProblem]=useState(null);
     const [error,setError] =useState("");
+    const [code, setCode] = useState("");
 
     useEffect(()=>{
       const loadProblem=async()=>{
@@ -13,6 +15,7 @@ const ProblemDetail=()=>{
             const data = await res.json();
             if(!res.ok) return setError(data.message);
             setProblem(data);
+            setCode(data.starterCode);
         } catch (error) {
             console.log(error);
             setError("Cannot Load Problems");
@@ -40,8 +43,15 @@ const ProblemDetail=()=>{
               </pre>
            ))}
 
-           <h3>Starter Code</h3>
-           <pre>{problem.starterCode}</pre>
+            <h3>Code</h3>
+            <Editor
+             height="400px"
+             language="javascript"
+             theme="vs-dark"
+             value={code}
+             onChange={(value) => setCode(value ?? "")}
+            />
+            <button type="button" onClick={() => console.log(code)}>Run</button>
 
         </div>
     )
